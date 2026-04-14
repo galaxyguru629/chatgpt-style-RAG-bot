@@ -1,0 +1,165 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design tokens — ChatGPT-inspired, premium SaaS */
+:root {
+  --color-bg: #ffffff;
+  --color-bg-elevated: #f7f7f8;
+  --color-sidebar: #f9f9f9;
+  --color-surface-assistant: #f7f7f8;
+  --color-surface-user: #f4f4f4;
+  --color-border: rgba(0, 0, 0, 0.08);
+  --color-border-subtle: rgba(0, 0, 0, 0.06);
+  --color-text: #0d0d0d;
+  --color-text-secondary: #676767;
+  --color-accent: #10a37f;
+  --color-accent-hover: #0d8f6e;
+  --color-input-bg: #ffffff;
+  --color-code-bg: #f0f0f0;
+  --color-code-border: rgba(0, 0, 0, 0.08);
+  --shadow-composer: 0 0 0 1px rgba(0, 0, 0, 0.08), 0 4px 24px rgba(0, 0, 0, 0.06);
+  --radius-chat: 1.5rem;
+}
+
+.dark {
+  --color-bg: #212121;
+  --color-bg-elevated: #2a2a2a;
+  --color-sidebar: #171717;
+  --color-surface-assistant: transparent;
+  --color-surface-user: #2f2f2f;
+  --color-border: rgba(255, 255, 255, 0.1);
+  --color-border-subtle: rgba(255, 255, 255, 0.06);
+  --color-text: #ececec;
+  --color-text-secondary: #acacac;
+  --color-accent: #19c37d;
+  --color-accent-hover: #15a86a;
+  --color-input-bg: #2f2f2f;
+  --color-code-bg: #1e1e1e;
+  --color-code-border: rgba(255, 255, 255, 0.1);
+  --shadow-composer: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 8px 32px rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--color-text);
+  background: var(--color-bg);
+  font-family:
+    "Söhne",
+    "ui-sans-serif",
+    "system-ui",
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    "Helvetica Neue",
+    Arial,
+    sans-serif;
+  font-size: 16px;
+  line-height: 1.625;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* Scrollbar — minimal */
+.chat-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+}
+
+.chat-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+.chat-scroll::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 999px;
+}
+
+/* Streaming cursor */
+@keyframes stream-cursor {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  46%,
+  55% {
+    opacity: 0.35;
+  }
+  56%,
+  100% {
+    opacity: 1;
+  }
+}
+
+.stream-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.15em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  border-radius: 1px;
+  background: var(--color-accent);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--color-accent) 45%, transparent);
+  animation: stream-cursor 1.05s ease-in-out infinite;
+}
+
+/* Markdown prose inside assistant bubbles */
+.prose-chat {
+  font-size: 0.9375rem;
+  line-height: 1.75;
+}
+
+.prose-chat p {
+  margin: 0.75em 0;
+}
+
+.prose-chat p:first-child {
+  margin-top: 0;
+}
+
+.prose-chat p:last-child {
+  margin-bottom: 0;
+}
+
+.prose-chat ul,
+.prose-chat ol {
+  margin: 0.75em 0;
+  padding-left: 1.5rem;
+}
+
+.prose-chat li {
+  margin: 0.25em 0;
+}
+
+.prose-chat pre {
+  margin: 1rem 0;
+}
+
+.prose-chat blockquote {
+  margin: 0.75em 0;
+  padding-left: 1rem;
+  border-left: 3px solid var(--color-border);
+  color: var(--color-text-secondary);
+}
+
+.prose-chat a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.prose-chat a:hover {
+  color: var(--color-accent-hover);
+}
